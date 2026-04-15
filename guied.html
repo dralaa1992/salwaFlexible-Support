@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحتوى التعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background: linear-gradient(180deg,#0b1e3c,#08152a);
+  color:#fff;
+}
+
+/* الهيدر */
+.header{
+  background:#0d1f3f;
+  padding:18px 15px;
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:700;
+  color:#06b6d4;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+/* قائمة التنقل */
+.nav{
+  background:#0f8fa6;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:8px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 15px;
+  border-radius:12px;
+  transition:0.3s;
+  position:relative;
+}
+
+.nav a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:3px;
+  bottom:0;
+  left:50%;
+  background:#38bdf8;
+  transition:0.3s;
+  border-radius:2px;
+}
+
+.nav a:hover::after{
+  width:100%;
+  left:0;
+}
+
+.nav a:hover{
+  color:#fff;
+  text-shadow:0 0 10px #38bdf8;
+}
+
+/* العنوان الرئيسي */
+.title-box{
+  width:90%;
+  max-width:1200px;
+  margin:20px auto;
+  border:6px solid #ff6700;
+  border-radius:30px;
+  padding:20px;
+  text-align:center;
+  background:rgba(14,35,68,0.85);
+}
+
+.title-box span{
+  color:#ff6700;
+  font-weight:bold;
+}
+
+/* ===== عنوان القسم ===== */
+.section-title{
+  text-align:center;
+  margin:30px auto;
+  font-size:1.8rem;
+  position:relative;
+  display:block;
+  width:fit-content;
+  padding-bottom:10px;
+}
+
+/* الخط تحت العنوان */
+.section-title::after{
+  content:'';
+  position:absolute;
+  width:60%;
+  height:4px;
+  background:linear-gradient(90deg,#ff6700,#38bdf8);
+  bottom:0;
+  left:20%;
+  border-radius:3px;
+  animation:lineMove 2s infinite alternate;
+}
+
+/* تأثير الحركة */
+@keyframes lineMove{
+  from{width:40%;}
+  to{width:80%;}
+}
+      .learner-guide-container {
+        width: 95%;
+        max-width: 850px;
+        margin: 15px auto;
+        direction: rtl;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+      }
+
+      .guide-title {
+        text-align: center;
+        color: #2c3e50;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+      }
+
+      .guide-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr; /* عرض كارتين في الصف */
+        gap: 20px;
+      }
+
+      .guide-card {
+        position: relative;
+        background: rgba(255, 255, 255, 0.05); /* خلفية شفافة جداً */
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 15px;
+        padding: 6px;
+        backdrop-filter: blur(10px); /* تأثير زجاجي ناعم */
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      /* تأثير الحركة عند المرور بالماوس */
+      .guide-card:hover {
+        transform: translateY(-8px);
+        background: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        border-color: #3498db;
+      }
+
+      /* شارة رقم الخطوة */
+      .step-badge {
+        position: absolute;
+        top: 0;
+        left: 0;
+        background: linear-gradient(135deg, #3498db, #2ecc71);
+        color: white;
+        padding: 4px 12px;
+        font-size: 0.7rem;
+        border-bottom-right-radius: 12px;
+        font-weight: bold;
+      }
+
+      .guide-content {
+        text-align: center;
+      }
+
+      .guide-icon {
+        font-size: 2rem;
+        display: block;
+        margin-bottom: 10px;
+      }
+
+      .guide-card h4 {
+        margin: 10px 0;
+        color: #3498db;
+        font-size: 1.1rem;
+      }
+
+      .guide-card p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.5;
+        color: #555; /* سيظهر بوضوح على أغلب الخلفيات */
+      }
+
+      /* للموبايل: ترتيب الكروت تحت بعضها لسهولة القراءة */
+      @media (max-width: 600px) {
+        .guide-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+</style>
+</head>
+<body>
+
+<div class="header">بيئة التعلم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="#">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="poster.html">📢 لوحة الإعلانات</a>
+  <a href="contact.html">📞 اتصل بنا</a>
+</div>
+<div class="modules-section">
+  <h2 class="section-title">دليل التعلم 📖</h2>
+<div class="learner-guide-container">
+  <div class="guide-grid">
+    <div class="guide-card">
+      <div class="step-badge">خطوة 1</div>
+      <div class="guide-content">
+        <span class="guide-icon">📝</span>
+        <h4>الاختبار القبلي</h4>
+        <p>ابدأ دائماً بالاختبار القبلي لقياس مستواك قبل فتح المحتوى.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="step-badge">خطوة 2</div>
+      <div class="guide-content">
+        <span class="guide-icon">📚</span>
+        <h4>دراسة الموديول</h4>
+        <p>تصفح الوسائط التفاعلية والدروس بترتيبها الصحيح.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="step-badge">خطوة 3</div>
+      <div class="guide-content">
+        <span class="guide-icon">🖱️</span>
+        <h4>التفاعل والممارسة</h4>
+        <p>قم بحل الأنشطة البنائية داخل كل درس لضمان الفهم.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="step-badge">خطوة 4</div>
+      <div class="guide-content">
+        <span class="guide-icon">💬</span>
+        <h4>الدعم والتواصل</h4>
+        <p>في حال واجهتك صعوبة، استخدم أيقونة التواصل مع الباحثة فوراً.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="step-badge">خطوة 5</div>
+      <div class="guide-content">
+        <span class="guide-icon">🏆</span>
+        <h4>الاختبار البعدي</h4>
+        <p>بعد الانتهاء من الموديول، انتقل للاختبار البعدي لقياس نمو معرفتك.</p>
+      </div>
+    </div>
+
+    <div class="guide-card">
+      <div class="step-badge">خطوة 6</div>
+      <div class="guide-content">
+        <span class="guide-icon">✅</span>
+        <h4>إتمام الموديول</h4>
+        <p>بمجرد الاجتياز، سيتم فتح الموديول التالي لك تلقائياً.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

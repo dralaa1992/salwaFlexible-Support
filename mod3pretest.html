@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الاختبار القبلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(160deg,#0b1e3c 0%,#08152a 60%,#0d2340 100%);
+  color:#fff;min-height:100vh;
+}
+.header{
+  background:#0d1f3f;padding:4px 4px;text-align:center;
+  font-size:1.2rem;font-weight:700;color:#06b6d4;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);position:sticky;top:0;z-index:1000;
+  border-bottom:2px solid rgba(6,182,212,0.2);
+}
+.nav{
+  background:#0f8fa6;display:flex;justify-content:center;
+  flex-wrap:wrap;gap:10px;padding:8px 15px;
+}
+.nav a{
+  color:#fff;text-decoration:none;font-weight:600;padding:7px 14px;
+  border-radius:12px;transition:0.3s;position:relative;font-size:0.95rem;
+}
+.nav a::after{
+  content:'';position:absolute;width:0;height:3px;
+  bottom:0;left:50%;background:#38bdf8;transition:0.3s;border-radius:2px;
+}
+.nav a:hover::after{width:100%;left:0;}
+.nav a:hover{text-shadow:0 0 10px #38bdf8;}
+.sub-nav{
+  background:linear-gradient(90deg,#ff6700,#ff8c42);
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:8px;padding:10px 15px;
+  box-shadow:0 4px 15px rgba(255,103,0,0.3);
+}
+.sub-nav a{
+  display:inline-flex;align-items:center;gap:6px;color:#fff;
+  text-decoration:none;font-weight:600;padding:8px 16px;border-radius:20px;
+  transition:0.3s;background:rgba(255,255,255,0.15);
+  font-family:'Cairo',sans-serif;font-size:0.95rem;
+}
+.sub-nav a:hover{background:#fff;color:#ff6700;transform:translateY(-2px);}
+.sub-nav .btn-active{
+  background:rgba(255,255,255,0.35);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,0.5);
+}
+.main-content{max-width:760px;margin:20px auto 15px;padding:0 12px;}
+
+/* ===== QUIZ CARD ===== */
+.quiz-wrapper{
+  background:rgba(13,31,63,0.9);border-radius:24px;padding:20px;
+  position:relative;overflow:hidden;backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.07);
+}
+.quiz-wrapper::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:24px;
+  padding:2px;
+  background:linear-gradient(270deg,#06b6d4,#ff6700,#38bdf8,#06b6d4);
+  background-size:400% 400%;
+  animation:borderGlow 8s linear infinite;
+
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+
+  pointer-events: none; /* 🔥 ده اللي كان مسبب الكارثة */
+}
+@keyframes borderGlow{
+  0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}
+}
+.quiz-wrapper h2{
+  font-size:1.5rem;font-weight:800;color:#ff6700;
+  margin-bottom:28px;text-align:center;position:relative;
+}
+.quiz-wrapper h2::after{
+  content:'';display:block;width:60px;height:3px;
+  background:linear-gradient(90deg,#ff6700,#ff8c42);
+  margin:10px auto 0;border-radius:2px;
+}
+
+/* Progress */
+.progress-area{margin-bottom:24px;}
+.progress-label{
+  display:flex;justify-content:space-between;
+  font-size:0.88rem;color:#94a3b8;margin-bottom:8px;
+}
+.progress-track{
+  width:100%;height:8px;background:rgba(255,255,255,0.1);
+  border-radius:10px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;
+  background:linear-gradient(90deg,#ff6700,#ff8c42);
+  border-radius:10px;transition:width 0.4s ease;width:0%;
+}
+
+/* Question card */
+.q-card{
+  background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.1);
+  border-radius:16px;padding:22px 24px;margin-bottom:20px;
+}
+.q-text{
+  font-size:1.05rem;font-weight:600;color:#e2e8f0;
+  line-height:1.7;margin-bottom:0;
+}
+
+/* Options */
+.options-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:24px;
+}
+.opt-btn{
+  padding:13px 16px;border:2px solid rgba(255,255,255,0.12);
+  border-radius:12px;cursor:pointer;font-weight:600;
+  background:rgba(255,255,255,0.05);
+  color:#e2e8f0;font-family:'Cairo',sans-serif;font-size:0.95rem;
+  transition:0.3s;text-align:center;
+}
+.opt-btn:hover{background:rgba(255,103,0,0.15);border-color:rgba(255,103,0,0.4);color:#fff;}
+.opt-btn.selected{
+  background:rgba(56,189,248,0.15);
+  border-color:#38bdf8;color:#38bdf8;
+}
+
+/* Controls */
+.quiz-controls{display:flex;justify-content:space-between;gap:12px;}
+.ctrl-btn{
+  flex:1;padding:12px 20px;border:none;border-radius:12px;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-size:1rem;font-weight:700;transition:0.3s;
+}
+.btn-prev{background:rgba(255,255,255,0.08);color:#cbd5e1;}
+.btn-prev:hover{background:rgba(255,255,255,0.15);}
+.btn-next{background:linear-gradient(135deg,#ff6700,#ff8c42);color:#fff;box-shadow:0 4px 15px rgba(255,103,0,0.3);}
+.btn-next:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,103,0,0.4);}
+
+/* Result */
+.result-wrap{display:none;text-align:center;}
+.result-circle{
+  width:120px;height:120px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  margin:0 auto 24px;font-size:1.6rem;font-weight:900;
+  border:4px solid;
+}
+.result-msg{
+  padding:20px;border-radius:14px;margin-top:16px;
+  font-size:1rem;line-height:1.7;border-right:5px solid;
+}
+.stats-row{
+  margin-top:20px;color:#94a3b8;font-size:0.95rem;
+}
+.bg-glow{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+.bg-glow-1{width:400px;height:400px;background:rgba(6,182,212,0.05);top:-100px;right:-100px;}
+.bg-glow-2{width:300px;height:300px;background:rgba(255,103,0,0.05);bottom:100px;left:-80px;}
+</style>
+</head>
+<body>
+
+<div class="header">بيئة التعليم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="guied.html">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="poster.html">📢 لوحة الإعلانات</a>
+  <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<div class="sub-nav">
+  <a href="m1lesson1.html">📘 عنوان الموديول</a>
+  <a href="m1lesson1Justifications.html">📌 مبررات دراسة الموديول</a>
+  <a href="mod3pretest.html" class="btn-active">📝 الاختبار القبلي</a>
+  <a href="m1lessons.html">📚 الدروس</a>
+  <a href="#">✅ الاختبار البعدي</a>
+</div>
+
+<div class="main-content">
+  <div class="quiz-wrapper">
+    <h2>📝 الاختبار القبلي</h2>
+
+    <!-- Progress -->
+    <div class="progress-area">
+      <div class="progress-label">
+        <span id="progressLabel">السؤال 1 من 5</span>
+        <span id="progressPct">20%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+    </div>
+
+    <!-- Question -->
+    <div id="quizBody">
+      <div class="q-card">
+        <p class="q-text" id="questionText"></p>
+      </div>
+      <div class="options-grid" id="optionsBox"></div>
+      <div class="quiz-controls">
+        <button class="ctrl-btn btn-prev" onclick="prevQuestion()">⬅ السابق</button>
+        <button class="ctrl-btn btn-next" onclick="nextQuestion()">التالي ➡</button>
+      </div>
+    </div>
+
+    <!-- Result -->
+    <div class="result-wrap" id="resultBox">
+      <div class="result-circle" id="resultCircle"></div>
+      <div class="result-msg" id="resultMsg"></div>
+      <div class="stats-row" id="statsRow"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  {q:"ما هو CourseLab؟",options:["برنامج تصميم صور","برنامج لإنتاج الدروس التفاعلية","برنامج مونتاج فيديو","برنامج كتابة نصوص"],correct:1},
+  {q:"ما المقصود بـ Module؟",options:["صورة داخل الشريحة","وحدة تعليمية","ملف صوتي","أداة رسم"],correct:1},
+  {q:"ما هي Slide؟",options:["برنامج مستقل","ملف فيديو","شريحة داخل الدرس","قاعدة بيانات"],correct:2},
+  {q:"ما هو Chapter؟",options:["نوع خط","صورة","زر تحكم","فصل داخل المقرر"],correct:3},
+  {q:"ما هو Frame؟",options:["برنامج","ملف نصي","خلفية الشاشة","إطار داخل الشريحة"],correct:3}
+];
+
+let current=0;
+let answers=new Array(questions.length).fill(null);
+
+function updateProgress(){
+  const pct=Math.round(((current+1)/questions.length)*100);
+  document.getElementById('progressLabel').innerText=`السؤال ${current+1} من ${questions.length}`;
+  document.getElementById('progressPct').innerText=pct+'%';
+  document.getElementById('progressFill').style.width=pct+'%';
+}
+
+function loadQuestion(){
+  const q=questions[current];
+  document.getElementById('questionText').innerText=(current+1)+'. '+q.q;
+  const box=document.getElementById('optionsBox');
+  box.innerHTML='';
+  q.options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.className='opt-btn'+(answers[current]===i?' selected':'');
+    btn.innerText=opt;
+    btn.onclick=()=>{answers[current]=i;loadQuestion();};
+    box.appendChild(btn);
+  });
+  updateProgress();
+}
+
+function nextQuestion(){
+  if(answers[current]===null){alert('❌ الرجاء اختيار إجابة أولاً!');return;}
+  if(current<questions.length-1){current++;loadQuestion();}
+  else{showResult();}
+}
+
+function prevQuestion(){
+  if(current>0){current--;loadQuestion();}
+}
+
+function showResult(){
+  document.getElementById('quizBody').style.display='none';
+  document.getElementById('resultBox').style.display='block';
+  let correct=0;
+  answers.forEach((a,i)=>{if(a===questions[i].correct)correct++;});
+  const pct=Math.round((correct/questions.length)*100);
+  const pass=pct>=85;
+  const circle=document.getElementById('resultCircle');
+  circle.style.borderColor=pass?'#22c55e':'#ef4444';
+  circle.style.color=pass?'#22c55e':'#ef4444';
+  circle.style.background=pass?'rgba(34,197,94,0.1)':'rgba(239,68,68,0.1)';
+  circle.innerHTML=`<span>${pct}%</span>`;
+  const msg=document.getElementById('resultMsg');
+  msg.style.borderColor=pass?'#22c55e':'#ef4444';
+  msg.style.background=pass?'rgba(34,197,94,0.07)':'rgba(239,68,68,0.07)';
+  msg.style.color=pass?'#4ade80':'#fca5a5';
+  msg.innerHTML=pass
+    ?'🎉 تهانينا! لقد اجتزت الاختبار بنجاح.<br><b>يمكنك الآن الانتقال إلى الموديول الثاني.</b>'
+    :'⚠️ مستواك الحالي يتطلب مراجعة المحتوى.<br><b>يرجى دراسة الموديول الحالي بعناية قبل المتابعة.</b>';
+  document.getElementById('statsRow').innerText=`أجبت على ${correct} أسئلة صحيحة من أصل ${questions.length}`;
+}
+
+document.addEventListener('DOMContentLoaded',loadQuestion);
+</script>
+</body>
+</html>

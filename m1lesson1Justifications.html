@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مبررات دراسة الموديول</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(160deg,#0b1e3c 0%,#08152a 60%,#0d2340 100%);
+  color:#fff;min-height:100vh;
+}
+.header{
+  background:#0d1f3f;padding:4px 4px;text-align:center;
+  font-size:1.2rem;font-weight:700;color:#06b6d4;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);position:sticky;top:0;z-index:1000;
+  border-bottom:2px solid rgba(6,182,212,0.2);
+}
+.nav{
+  background:#0f8fa6;display:flex;justify-content:center;
+  flex-wrap:wrap;gap:10px;padding:8px 15px;
+}
+.nav a{
+  color:#fff;text-decoration:none;font-weight:600;padding:7px 14px;
+  border-radius:12px;transition:0.3s;position:relative;font-size:0.95rem;
+}
+.nav a::after{
+  content:'';position:absolute;width:0;height:3px;
+  bottom:0;left:50%;background:#38bdf8;transition:0.3s;border-radius:2px;
+}
+.nav a:hover::after{width:100%;left:0;}
+.nav a:hover{text-shadow:0 0 10px #38bdf8;}
+.sub-nav{
+  background:linear-gradient(90deg,#ff6700,#ff8c42);
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:8px;padding:10px 15px;
+  box-shadow:0 4px 15px rgba(255,103,0,0.3);
+}
+.sub-nav a{
+  display:inline-flex;align-items:center;gap:6px;color:#fff;
+  text-decoration:none;font-weight:600;padding:8px 16px;border-radius:20px;
+  transition:0.3s;background:rgba(255,255,255,0.15);
+  font-family:'Cairo',sans-serif;font-size:0.95rem;
+}
+.sub-nav a:hover{background:#fff;color:#ff6700;transform:translateY(-2px);}
+.sub-nav .btn-active{
+  background:rgba(255,255,255,0.35);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,0.5);
+}
+.main-content{max-width:960px;margin:40px auto 60px;padding:0 20px;}
+.just-card{
+  background:rgba(13,31,63,0.9);border-radius:24px;padding:44px 44px;
+  position:relative;overflow:hidden;backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.07);
+}
+.just-card::before{
+  content:"";position:absolute;inset:0;border-radius:24px;padding:2px;
+  background:linear-gradient(270deg,#06b6d4,#ff6700,#38bdf8,#06b6d4);
+  background-size:400% 400%;animation:borderGlow 8s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+@keyframes borderGlow{
+  0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}
+}
+.just-card h2{
+  font-size:1.6rem;font-weight:800;color:#ff6700;
+  margin-bottom:30px;display:flex;align-items:center;gap:12px;
+  position:relative;
+}
+.just-card h2::after{
+  content:'';display:block;flex:1;height:2px;
+  background:linear-gradient(90deg,rgba(255,103,0,0.4),transparent);
+  margin-right:8px;border-radius:2px;
+}
+.just-text{
+  color:#e2e8f0;font-size:1.08rem;line-height:2;
+  text-align:justify;text-justify:inter-word;position:relative;
+}
+.just-text p{margin-bottom:22px;}
+.just-text p:last-child{margin-bottom:0;}
+.just-text b{color:#38bdf8;font-weight:700;}
+.highlight-app{
+  background:linear-gradient(120deg,#ff6700,#ff8c42);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  font-weight:800;font-size:1.1em;
+}
+/* Info chips */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;}
+.chip{
+  padding:8px 16px;border-radius:20px;font-size:0.88rem;font-weight:600;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.chip-blue{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.3);color:#38bdf8;}
+.chip-orange{background:rgba(255,103,0,0.1);border:1px solid rgba(255,103,0,0.25);color:#ff8c42;}
+.chip-green{background:rgba(34,197,94,0.1);border:1px solid rgba(34,197,94,0.25);color:#4ade80;}
+.bg-glow{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;}
+.bg-glow-1{width:400px;height:400px;background:rgba(6,182,212,0.05);top:-100px;right:-100px;}
+.bg-glow-2{width:300px;height:300px;background:rgba(255,103,0,0.05);bottom:100px;left:-80px;}
+</style>
+</head>
+<body>
+<div class="header">بيئة التعلم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="guied.html">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="poster.html">📢 لوحة الإعلانات</a>
+  <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<div class="sub-nav">
+  <a href="m1lesson1.html">📘 عنوان الموديول</a>
+  <a href="m1lesson1Justifications.html" class="btn-active">📌 مبررات دراسة الموديول</a>
+  <a href="mod3pretest.html">📝 الاختبار القبلي</a>
+  <a href="m1lessons.html">📚 الدروس</a>
+  <a href="#">✅ الاختبار البعدي</a>
+</div>
+
+<div class="main-content">
+  <div class="just-card">
+    <h2><span>📌</span> مبررات دراسة الموديول</h2>
+    <div class="just-text">
+      <p>
+        عزيزي المتعلم.. تمثل مرحلة الإنتاج ترجمةً لمخرجات عملية التصميم من مخططات وسيناريوهات إلى مواد تعليمية حقيقية؛ حيث يتم في هذه المرحلة تأليف وإنتاج مكونات وعناصر الدروس التفاعلية.
+      </p>
+      <p>
+        إن عملية الإنتاج تتطلب أدوات متخصصة تُسمى <b>أدوات التأليف (Authoring Tools)</b>، والتي تشمل برامج معتمدة على الإنترنت وأخرى تعمل دونه. كما برزت <b>أنظمة إدارة التعلم (LMS)</b> التي تتيح تصميم الدروس وإدارتها بسهولة، منها الأنظمة المفتوحة مثل <b>Moodle</b> و<b>Schoology</b>، والمغلقة مثل <b>Blackboard</b>.
+      </p>
+      <p>
+        ونظراً لما يتمتع به برنامج <span class="highlight-app">CourseLab</span> من سهولة في التعامل وإمكانيات متميزة، سنتعرف في هذا الموديول على كيفية استخدامه لإنتاج دروس تفاعلية احترافية، مما يساعدك على الإلمام بكافة المعارف والمهارات المرتبطة بهذا المجال.
+      </p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

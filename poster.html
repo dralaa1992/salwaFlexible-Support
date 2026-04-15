@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحتوى التعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background: linear-gradient(180deg,#0b1e3c,#08152a);
+  color:#fff;
+}
+
+/* الهيدر */
+.header{
+  background:#0d1f3f;
+  padding:18px 15px;
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:700;
+  color:#06b6d4;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+/* قائمة التنقل */
+.nav{
+  background:#0f8fa6;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:8px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 15px;
+  border-radius:12px;
+  transition:0.3s;
+  position:relative;
+}
+
+.nav a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:3px;
+  bottom:0;
+  left:50%;
+  background:#38bdf8;
+  transition:0.3s;
+  border-radius:2px;
+}
+
+.nav a:hover::after{
+  width:100%;
+  left:0;
+}
+
+.nav a:hover{
+  color:#fff;
+  text-shadow:0 0 10px #38bdf8;
+}
+
+/* العنوان الرئيسي */
+.title-box{
+  width:90%;
+  max-width:1200px;
+  margin:20px auto;
+  border:6px solid #ff6700;
+  border-radius:30px;
+  padding:20px;
+  text-align:center;
+  background:rgba(14,35,68,0.85);
+}
+
+.title-box span{
+  color:#ff6700;
+  font-weight:bold;
+}
+
+/* ===== عنوان القسم ===== */
+.section-title{
+  text-align:center;
+  margin:30px auto;
+  font-size:1.8rem;
+  position:relative;
+  display:block;
+  width:fit-content;
+  padding-bottom:10px;
+}
+
+/* الخط تحت العنوان */
+.section-title::after{
+  content:'';
+  position:absolute;
+  width:60%;
+  height:4px;
+  background:linear-gradient(90deg,#ff6700,#38bdf8);
+  bottom:0;
+  left:20%;
+  border-radius:3px;
+  animation:lineMove 2s infinite alternate;
+}
+
+/* تأثير الحركة */
+@keyframes lineMove{
+  from{width:40%;}
+  to{width:80%;}
+}
+.announcements-board {
+  width: 95%;
+  max-width: 800px; /* تقليل العرض الكلي لتقليل التشتت */
+  margin: 10px auto;
+  direction: rtl;
+  padding: 15px;
+}
+
+.board-title {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #333; /* أو اللون المناسب لموقعك */
+  margin-bottom: 15px;
+}
+
+.ads-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* فرض عمودين بجوار بعضهما دائماً */
+  gap: 12px; /* مسافة صغيرة بين الإعلانات لتقليل السكرول */
+}
+
+.ad-item {
+  /* الخلفية شفافة لكي يظهر لون الموقع الأساسي */
+  background: rgba(255, 255, 255, 0.1); 
+  /* إطار خفيف جداً لتحديد الكارت */
+  border: 1px solid rgba(52, 152, 219, 0.3);
+  border-right: 4px solid #3498db; /* الخط الجانبي للتميز */
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  transition: transform 0.2s;
+  backdrop-filter: blur(5px); /* تأثير زجاجي خفيف إذا كانت الخلفية ملونة */
+}
+
+.ad-item:hover {
+  transform: scale(1.02);
+  background: rgba(52, 152, 219, 0.05);
+}
+
+.ad-number {
+  background: #3498db;
+  color: white;
+  min-width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 12px;
+  margin-left: 10px;
+}
+
+.ad-item p {
+  margin: 0;
+  font-size: 0.9rem; /* تصغير الخط قليلاً لتقليل الارتفاع */
+  line-height: 1.4;
+  color: inherit; /* يأخذ نفس لون نصوص الموقع */
+}
+
+/* للموبايل: إذا كانت الشاشة ضيقة جداً يفضل جعلهم تحت بعض أو تصغيرهم أكثر */
+@media (max-width: 480px) {
+  .ads-grid {
+    grid-template-columns: 1fr 1fr; /* سيظلون 2 بجوار بعض لتقليل السكرول */
+  }
+  .ad-item p {
+    font-size: 0.8rem;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="header">بيئة التعليم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="guied.html">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="">📢 لوحة الإعلانات</a>
+  <a href="contact.html">📞 اتصل بنا</a>
+</div>
+<div class="modules-section">
+  <h2 class="section-title">لوحة الإعلانات 📢</h2>
+<div class="announcements-board">
+  <div class="ads-grid">
+    <div class="ad-item">
+      <span class="ad-number">1</span>
+      <p>الاختبار القبلي أولاً قبل دراسة المحتوى.</p>
+    </div>
+
+    <div class="ad-item">
+      <span class="ad-number">2</span>
+      <p>تواصل مع الباحثة عند وجود أي مشكلة.</p>
+    </div>
+
+    <div class="ad-item">
+      <span class="ad-number">3</span>
+      <p>دليل المتعلم يوضح كيفية السير في البيئة.</p>
+    </div>
+
+    <div class="ad-item">
+      <span class="ad-number">4</span>
+      <p>اجتياز المراحل شرط للانتقال لدرس جديد.</p>
+    </div>
+
+    <div class="ad-item">
+      <span class="ad-number">5</span>
+      <p>الاختبار يقيس معرفتك بمحتوى الموديول.</p>
+    </div>
+
+    <div class="ad-item">
+      <span class="ad-number">6</span>
+      <p>أي إعلانات جديدة ستجدها مُحدثة هنا.</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>

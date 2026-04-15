@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحتوى التعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background: linear-gradient(180deg,#0b1e3c,#08152a);
+  color:#fff;
+}
+
+/* الهيدر */
+.header{
+  background:#0d1f3f;
+  padding:18px 15px;
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:700;
+  color:#06b6d4;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+/* قائمة التنقل */
+.nav{
+  background:#0f8fa6;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:8px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 15px;
+  border-radius:12px;
+  transition:0.3s;
+  position:relative;
+}
+
+.nav a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:3px;
+  bottom:0;
+  left:50%;
+  background:#38bdf8;
+  transition:0.3s;
+  border-radius:2px;
+}
+
+.nav a:hover::after{
+  width:100%;
+  left:0;
+}
+
+.nav a:hover{
+  color:#fff;
+  text-shadow:0 0 10px #38bdf8;
+}
+
+/* العنوان الرئيسي */
+.title-box{
+  width:90%;
+  max-width:1200px;
+  margin:20px auto;
+  border:6px solid #ff6700;
+  border-radius:30px;
+  padding:20px;
+  text-align:center;
+  background:rgba(14,35,68,0.85);
+}
+
+.title-box span{
+  color:#ff6700;
+  font-weight:bold;
+}
+
+/* ===== عنوان القسم ===== */
+.section-title{
+  text-align:center;
+  margin:30px auto;
+  font-size:1.8rem;
+  position:relative;
+  display:block;
+  width:fit-content;
+  padding-bottom:10px;
+}
+
+/* الخط تحت العنوان */
+.section-title::after{
+  content:'';
+  position:absolute;
+  width:60%;
+  height:4px;
+  background:linear-gradient(90deg,#ff6700,#38bdf8);
+  bottom:0;
+  left:20%;
+  border-radius:3px;
+  animation:lineMove 2s infinite alternate;
+}
+
+/* تأثير الحركة */
+@keyframes lineMove{
+  from{width:40%;}
+  to{width:80%;}
+}
+
+/* ===== الكروت ===== */
+.cards-container{
+  display:flex;
+  justify-content:center;
+  gap:40px;
+  margin:90px auto;
+  flex-wrap:wrap;
+}
+
+/* الكارت */
+.card{
+  width:220px;
+  height:200px;
+  background:linear-gradient(145deg,#0f8fa6,#0d1f3f);
+  border-radius:25px;
+  text-align:center;
+  padding-top:60px;
+  position:relative;
+  box-shadow:0 10px 25px rgba(0,0,0,0.4);
+  transition:0.4s;
+}
+
+/* تأثير hover */
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+  box-shadow:0 15px 35px rgba(0,0,0,0.6);
+}
+
+/* الدائرة */
+.circle{
+  width:100px;
+  height:100px;
+  background:#fff;
+  border-radius:50%;
+  position:absolute;
+  top:-50px;
+  left:50%;
+  transform:translateX(-50%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:5px solid #ff6700;
+}
+
+/* الصورة */
+.circle img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* عنوان الكارت */
+.card h3{
+  margin-top:20px;
+  color:#fff;
+  font-size:1.2rem;
+}
+</style>
+</head>
+<body>
+
+<div class="header">بيئة التعليم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="guied.html">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="poster.html">📢 لوحة الإعلانات</a>
+  <a href="contact.html">📞 اتصل بنا</a>
+</div>
+<div class="modules-section">
+  <h2 class="section-title">الموديولات التعليمية</h2>
+
+<div class="cards-container">
+
+  <!-- كارت 1 -->
+  <div class="card" onclick="checkPassword('module1')">
+    <div class="circle">
+      <img src="img/3.png" alt="">
+    </div>
+    <h3>🔒 الموديول الثالث</h3>
+    <p>مرحلة إنتاج الدروس التفاعلية باستخدام برنامج CourseLab</p>
+  </div>
+
+  <!-- كارت 2 -->
+  <div class="card" onclick="checkPassword('module2')">
+    <div class="circle">
+      <img src="img/4.png" alt="">
+    </div>
+    <h3>🔒 الموديول الرابع</h3>
+    <p>مرحلة نشر وتطبيق وتقويم الدروس التفاعلية</p>
+  </div>
+
+</div>
+<script>
+function checkPassword(module){
+
+  let correctPassword = "";
+
+  if(module === "module1"){
+    correctPassword = "1234";
+  }
+
+  if(module === "module2"){
+    correctPassword = "5678";
+  }
+
+  let password = prompt("🔑 من فضلك أدخل كلمة المرور:");
+
+  if(password === correctPassword){
+    alert("✅ لقد أدخلت الباسورد بنجاح");
+    
+    // فتح الصفحة بعد نجاح الدخول
+    if(module === "module1"){
+      window.location.href = "m1lesson1.html";
+    }
+    if(module === "module2"){
+      window.location.href = "module2.html";
+    }
+
+  } else {
+    alert("❌ الباسورد خطأ، حاول مرة أخرى");
+    
+    // إعادة المحاولة تلقائي
+    checkPassword(module);
+  }
+
+}
+</script>
+</body>
+</html>

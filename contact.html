@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحتوى التعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background: linear-gradient(180deg,#0b1e3c,#08152a);
+  color:#fff;
+}
+
+/* الهيدر */
+.header{
+  background:#0d1f3f;
+  padding:18px 15px;
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:700;
+  color:#06b6d4;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+/* قائمة التنقل */
+.nav{
+  background:#0f8fa6;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:8px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 15px;
+  border-radius:12px;
+  transition:0.3s;
+  position:relative;
+}
+
+.nav a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:3px;
+  bottom:0;
+  left:50%;
+  background:#38bdf8;
+  transition:0.3s;
+  border-radius:2px;
+}
+
+.nav a:hover::after{
+  width:100%;
+  left:0;
+}
+
+.nav a:hover{
+  color:#fff;
+  text-shadow:0 0 10px #38bdf8;
+}
+
+/* العنوان الرئيسي */
+.title-box{
+  width:90%;
+  max-width:1200px;
+  margin:20px auto;
+  border:6px solid #ff6700;
+  border-radius:30px;
+  padding:20px;
+  text-align:center;
+  background:rgba(14,35,68,0.85);
+}
+
+.title-box span{
+  color:#ff6700;
+  font-weight:bold;
+}
+
+/* ===== عنوان القسم ===== */
+.section-title{
+  text-align:center;
+  margin:30px auto;
+  font-size:1.8rem;
+  position:relative;
+  display:block;
+  width:fit-content;
+  padding-bottom:10px;
+}
+
+/* الخط تحت العنوان */
+.section-title::after{
+  content:'';
+  position:absolute;
+  width:60%;
+  height:4px;
+  background:linear-gradient(90deg,#ff6700,#38bdf8);
+  bottom:0;
+  left:20%;
+  border-radius:3px;
+  animation:lineMove 2s infinite alternate;
+}
+
+/* تأثير الحركة */
+@keyframes lineMove{
+  from{width:40%;}
+  to{width:80%;}
+}
+/* ===== كروت التواصل بشكل دائري ===== */
+.contact-container{
+  width:90%;
+  max-width:1000px;
+  margin:40px auto 60px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:25px;
+}
+
+/* الكارت */
+.contact-card{
+  width:200px;
+  height:160px;
+  background:rgba(14,35,68,0.9);
+  border-radius:20px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  color:#fff;
+  position:relative;
+  box-shadow:0 8px 20px rgba(0,0,0,0.3);
+  transition:0.3s;
+}
+
+/* الدائرة */
+.contact-circle{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:linear-gradient(135deg,#06b6d4,#38bdf8);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  margin-bottom:10px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* النص */
+.contact-card span{
+  font-size:15px;
+  font-weight:600;
+}
+
+/* Hover */
+.contact-card:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 12px 30px rgba(0,0,0,0.5);
+}
+</style>
+</head>
+<body>
+
+<div class="header">بيئة التعلم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="guied.html">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="poster.html">📢 لوحة الإعلانات</a>
+  <a href="#">📞 اتصل بنا</a>
+</div>
+<div class="modules-section">
+  <h2 class="section-title">اتصل بنا  </h2>
+  <div class="contact-container">
+
+    <a href="https://wa.me/201069127003" target="_blank" class="contact-card">
+      <div class="contact-circle">📱</div>
+      <span>WhatsApp</span>
+    </a>
+
+
+    <a href="mailto:slwynbwy@gmail.com" class="contact-card">
+      <div class="contact-circle">📧</div>
+      <span>Gmail</span>
+    </a>
+
+  </div>
+</div>
+</body>
+</html>

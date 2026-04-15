@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>المحتوى التعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'Cairo',sans-serif;
+  background: linear-gradient(180deg,#0b1e3c,#08152a);
+  color:#fff;
+}
+
+/* الهيدر */
+.header{
+  background:#0d1f3f;
+  padding:18px 15px;
+  text-align:center;
+  font-size:1.3rem;
+  font-weight:700;
+  color:#06b6d4;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  position:sticky;
+  top:0;
+  z-index:1000;
+}
+
+/* قائمة التنقل */
+.nav{
+  background:#0f8fa6;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:12px;
+  padding:8px;
+}
+
+.nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+  padding:8px 15px;
+  border-radius:12px;
+  transition:0.3s;
+  position:relative;
+}
+
+.nav a::after{
+  content:'';
+  position:absolute;
+  width:0;
+  height:3px;
+  bottom:0;
+  left:50%;
+  background:#38bdf8;
+  transition:0.3s;
+  border-radius:2px;
+}
+
+.nav a:hover::after{
+  width:100%;
+  left:0;
+}
+
+.nav a:hover{
+  color:#fff;
+  text-shadow:0 0 10px #38bdf8;
+}
+
+/* العنوان الرئيسي */
+.title-box{
+  width:90%;
+  max-width:1200px;
+  margin:20px auto;
+  border:6px solid #ff6700;
+  border-radius:30px;
+  padding:20px;
+  text-align:center;
+  background:rgba(14,35,68,0.85);
+}
+
+.title-box span{
+  color:#ff6700;
+  font-weight:bold;
+}
+
+/* إعداد وإشراف */
+.section{
+  text-align:center;
+  margin:20px 0 10px 0;
+  font-size:1.1rem;
+  color:#ff6700;
+  text-shadow:0 0 10px #ff6700;
+}
+
+/* حاوية المشرفين أفقيًا */
+.supervisors {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 80px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+/* كل كارت */
+.supervisors .card {
+  width: 280px;
+  padding: 20px;
+  text-align: center;
+  border-radius: 20px;
+  background: rgba(14,35,68,0.95);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  transition: 0.4s;
+}
+
+.supervisors .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.7);
+  border: 1px solid #38bdf8;
+}
+
+.supervisors .card h4 {
+  color: #38bdf8;
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+}
+
+.supervisors .card p {
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  margin: 0;
+}
+h3{
+color:#eae8e6;
+}
+
+
+/* تنسيق الهيدر المطور */
+.header {
+    display: flex;
+    justify-content: center; /* توسيط العنوان في المنتصف */
+    align-items: center;
+    background: #0d1f3f;
+    padding: 2px 20px;
+    min-height: 50px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 2px solid rgba(6,182,212,0.2);
+}
+
+.header-title {
+    text-align: center;
+    max-width: 60%; /* لضمان عدم تداخله مع الشارة في الشاشات الصغيرة */
+    line-height: 1.2;
+}
+
+/* شارة نمط الدعم المرن (تموضع ثابت جهة اليسار) */
+.support-badge {
+    position: absolute;
+    left: 20px; /* المسافة من جهة اليسار */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, #ff6700, #ff8c42);
+    color: #fff;
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    box-shadow: 0 0 15px rgba(255, 103, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    animation: pulseGlow 2s infinite;
+    white-space: nowrap;
+}
+
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 5px rgba(255, 103, 0, 0.4); transform: scale(1); }
+    50% { box-shadow: 0 0 15px rgba(255, 103, 0, 0.6); transform: scale(1.05); }
+    100% { box-shadow: 0 0 5px rgba(255, 103, 0, 0.4); transform: scale(1); }
+}
+
+/* للموبايل: جعل الشارة فوق العنوان لتجنب التزاحم */
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        padding-top: 50px; /* مساحة للشارة فوق */
+    }
+    .support-badge {
+        position: absolute;
+        top: 10px;
+        left: 50%;
+        transform: translateX(-50%); /* توسيط الشارة في الموبايل */
+    }
+    .header-title {
+        max-width: 100%;
+        font-size: 0.8rem;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-title">
+        بيئة التعلم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية
+    </div>
+    
+    <div class="support-badge">
+        <span>✨ نمط الدعم المرن</span>
+    </div>
+</div>
+<div class="nav">
+  <a href="#">🏠 الرئيسية</a>
+  <a href="aims.html" target="_self">🎯 أهداف البيئة</a>
+  <a href="guied.html" target="_self">📚 دليل التعلم</a>
+  <a href="assessment_page.html" target="_self">📚  الاختبار</a>
+  <a href="mods.html" target="_self">📖 المحتوى التعليمي</a>
+  <a href="poster.html" target="_self">📢 لوحة الإعلانات</a>
+  <a href="contact.html" target="_self">📞 اتصل بنا</a>
+</div>
+
+<div class="title-box">
+  <p>
+    بيئة تعلم الجانب التطبيقي لرسالة دكتوراه الفلسفة في التربية النوعية تخصص تكنولوجيا التعليم بعنوان<br>
+    <span>
+      أثر التفاعل بين أنماط الدعم وأساليب التعلم في بيئة التعلم المدمج على تنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية
+    </span>
+  </p>
+</div>
+
+<div class="section">
+   إعداد<br><h3>
+     سلوى نبوي خميس
+  </h3>
+ </div>
+<div class="section">إشراف</div>
+
+<div class="supervisors">
+  <div class="card">
+    <h4>أ.د / عبدالعزيز طلبة عبد الحميد</h4>
+    <p>
+      أستاذ تكنولوجيا التعليم<br>
+      كلية التربية - جامعة المنصورة
+    </p>
+  </div>
+
+  <div class="card">
+    <h4>أ.م.د / أمل السيد أحمد الظاهر</h4>
+    <p>
+      أستاذ تكنولوجيا التعليم المساعد<br>
+      كلية التربية النوعية - جامعة الزقازيق
+    </p>
+  </div>
+</div>
+
+</body>
+</html>

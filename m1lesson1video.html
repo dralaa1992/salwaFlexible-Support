@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محتوى الدرس الأول - الفيديو التعليمي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{
+  font-family:'Cairo',sans-serif;
+  background:linear-gradient(160deg,#0b1e3c 0%,#08152a 60%,#0d2340 100%);
+  color:#fff;min-height:100vh;
+}
+.header{
+  background:#0d1f3f;padding:4px 4px;text-align:center;
+  font-size:1.2rem;font-weight:700;color:#06b6d4;
+  box-shadow:0 4px 20px rgba(0,0,0,0.4);position:sticky;top:0;z-index:1000;
+  border-bottom:2px solid rgba(6,182,212,0.2);
+}
+.nav{
+  background:#0f8fa6;display:flex;justify-content:center;
+  flex-wrap:wrap;gap:10px;padding:8px 15px;
+}
+.nav a{
+  color:#fff;text-decoration:none;font-weight:600;padding:7px 14px;
+  border-radius:12px;transition:0.3s;position:relative;font-size:0.95rem;
+}
+.nav a::after{
+  content:'';position:absolute;width:0;height:3px;
+  bottom:0;left:50%;background:#38bdf8;transition:0.3s;border-radius:2px;
+}
+.nav a:hover::after{width:100%;left:0;}
+.nav a:hover{text-shadow:0 0 10px #38bdf8;}
+.sub-nav{
+  background:linear-gradient(90deg,#ff6700,#ff8c42);
+  display:flex;justify-content:center;align-items:center;
+  flex-wrap:wrap;gap:8px;padding:10px 15px;
+  box-shadow:0 4px 15px rgba(255,103,0,0.3);
+}
+.sub-nav a{
+  display:inline-flex;align-items:center;gap:6px;color:#fff;
+  text-decoration:none;font-weight:600;padding:8px 16px;border-radius:20px;
+  transition:0.3s;background:rgba(255,255,255,0.15);
+  font-family:'Cairo',sans-serif;font-size:0.95rem;
+}
+.sub-nav a:hover{
+  background:#fff;color:#ff6700;
+  transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,0.2);
+}
+.lesson-nav{
+  max-width:960px;margin:28px auto 0;padding:0 20px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.lesson-title-bar{
+  display:flex;align-items:center;gap:12px;
+  background:rgba(255,103,0,0.12);
+  border:1px solid rgba(255,103,0,0.25);
+  border-radius:14px;padding:12px 20px;
+}
+.lesson-title-bar .lnum{
+  background:#ff6700;color:#fff;font-weight:800;
+  padding:4px 12px;border-radius:8px;font-size:0.9rem;white-space:nowrap;
+}
+.lesson-title-bar .ltitle{font-size:1.05rem;font-weight:700;color:#fff;}
+.lesson-steps{display:flex;gap:8px;flex-wrap:wrap;}
+.lesson-steps a{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:12px;text-decoration:none;
+  font-weight:600;font-size:0.9rem;transition:0.3s;
+  background:rgba(255,255,255,0.06);color:#cbd5e1;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.lesson-steps a:hover{background:rgba(255,103,0,0.2);color:#fff;border-color:#ff6700;}
+.lesson-steps a.step-active{
+  background:rgba(6,182,212,0.15);color:#38bdf8;border-color:#06b6d4;
+}
+.main-content{max-width:600px;margin:24px auto 4px;padding:0 3;}
+.video-card{
+  background:rgba(13,31,63,0.9);border-radius:3px;padding:3px;
+  position:relative;overflow:hidden;backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.07);
+}
+.video-card::before{
+  content:"";position:absolute;inset:0;border-radius:24px;padding:2px;
+  background:linear-gradient(270deg,#06b6d4,#ff6700,#38bdf8,#06b6d4);
+  background-size:400% 400%;animation:borderGlow 8s linear infinite;
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+}
+@keyframes borderGlow{
+  0%{background-position:0% 50%;}50%{background-position:100% 50%;}100%{background-position:0% 50%;}
+}
+.video-card h2{
+  font-size:1.2rem;font-weight:800;color:#06b6d4;
+  margin-bottom:7px;text-align:center;position:relative;
+}
+.video-card h2::after{
+  content:'';display:block;width:42px;height:3px;
+  background:linear-gradient(90deg,#06b6d4,#38bdf8);
+  margin:3px auto 0;border-radius:2px;
+}
+.video-wrapper{
+  position:relative;padding-bottom:37.25%;height:0;overflow:hidden;
+  border-radius:16px;border:2px solid rgba(6,182,212,0.3);
+  box-shadow:0 10px 40px rgba(0,0,0,0.5);
+}
+.video-wrapper iframe{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+}
+.video-desc{
+  margin-top:15px;padding:18px 20px;
+  background:rgba(255,255,255,0.04);border-radius:14px;
+  border:1px solid rgba(255,255,255,0.08);
+  color:#94a3b8;font-size:0.95rem;line-height:1.7;text-align:center;
+}
+
+
+          /* تنسيق صندوق الدعم */
+/* زر فتح الدعم (الأيقونة) */
+.support-text {
+    font-size: 0.8rem; /* كانت 0.9rem، قمنا بتصغيرها */
+    color: #fff;
+    line-height: 1.4; /* تقليل المسافة بين السطور لتناسب الخط الصغير */
+    animation: fadeIn 1s forwards;
+    text-align: center; /* لضمان توسط النص */
+}
+
+.support-trigger {
+    position: fixed;
+    left: 20px;
+    bottom: 20px;
+    width: 60px;
+    height: 60px;
+    background: #06b6d4; /* لون سيان ليتماشى مع الصفحة */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 10001;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+.support-trigger:hover { transform: scale(1.1); }
+
+/* صندوق الدعم التعليمي (مخفي افتراضياً) */
+.support-widget {
+    position: fixed;
+    left: 20px;
+    bottom: 90px;
+    width: 250px;
+    background: rgba(13, 31, 63, 0.98);
+    border: 2px solid #06b6d4;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+    z-index: 9999;
+    direction: rtl;
+    display: none; /* مخفي */
+    transition: all 0.5s ease;
+    backdrop-filter: blur(10px);
+}
+
+.support-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* لتوزيع العنوان وزر الإغلاق */
+    font-weight: 700;
+    color: #06b6d4;
+    margin-bottom: 10px;
+    border-bottom: 1px solid rgba(6, 182, 212, 0.2);
+    padding-bottom: 5px;
+}
+
+.close-support {
+    cursor: pointer;
+    color: #ff4444;
+    font-size: 0.8rem;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 8px;
+    border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<div class="header">بيئة التعليم المدمج لتنمية مهارات إنتاج الدروس التفاعلية لدى طلاب كلية التربية النوعية</div>
+
+<div class="nav">
+  <a href="index.html">🏠 الرئيسية</a>
+  <a href="aims.html">🎯 أهداف البيئة</a>
+  <a href="guied.html">📚 دليل التعلم</a>
+  <a href="assessment_page.html">📚  الاختبار</a>
+  <a href="mods.html">📖 المحتوى التعليمي</a>
+  <a href="poster.html">📢 لوحة الإعلانات</a>
+  <a href="contact.html">📞 اتصل بنا</a>
+</div>
+
+<div class="sub-nav">
+  <a href="m1lesson1.html">📘 عنوان الموديول</a>
+  <a href="m1lesson1Justifications.html">📌 مبررات دراسة الموديول</a>
+  <a href="mod3pretest.html">📝 الاختبار القبلي</a>
+  <a href="m1lessons.html">📚 الدروس</a>
+  <a href="#">✅ الاختبار البعدي</a>
+</div>
+
+<div class="lesson-nav">
+  <div class="lesson-title-bar">
+    <span class="lnum">الدرس الأول</span>
+    <span class="ltitle">خلفية نظرية عن برنامج CourseLab</span>
+  </div>
+  <div class="lesson-steps">
+    <a href="m1lesson1aim.html">🎯 أهداف الدرس</a>
+    <a href="m1lesson1video.html" class="step-active">📖 محتوى الدرس</a>
+    <a href="m1lesson1activity.html">📝 النشاط التعليمي</a>
+  </div>
+</div>
+
+<div class="main-content">
+  <div class="video-card">
+    <h2>🎬 الفيديو التعليمي</h2>
+    <div class="video-wrapper">
+      <iframe
+        src="https://www.youtube-nocookie.com/embed/UfMxC_JzB7s?si=nL7_cMYJ13at8Vht"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <div class="video-desc">
+      يتناول هذا الفيديو خلفية نظرية شاملة عن برنامج CourseLab، ومكوناته الأساسية.
+    </div>
+  </div>
+</div>
+<div class="support-trigger" id="openSupportBtn" onclick="handleToggleSupport(true)">
+    💡
+</div>
+
+<div class="support-widget" id="supportWidget">
+    <div class="support-header">
+        <span>💡 الدعم التعليمي</span>
+        <span class="close-support" onclick="handleToggleSupport(false)">إغلاق ×</span>
+    </div>
+    <div id="support-content">
+        <p class="support-text" id="activeText">مرحباً بك! سأكون معك خطوة بخطوة.</p>
+        <img src="" alt="توضيح" class="support-img" id="activeImg">
+    </div>
+</div>
+<script>
+    // قائمة رسائل الدعم
+const supportData = [
+    { text: "تذكر أن برنامج CourseLab يساعدك في بناء محتوى تفاعلي دون برمجة معقدة.", img: "" },
+    { text: "شاهد الفيديو بتركيز، ولا تتردد في إيقافه عند البدء في التطبيق العملي.", img: "https://via.placeholder.com/200x120/06b6d4/ffffff?text=CourseLab+UI" },
+    { text: "تتكون واجهة البرنامج من مساحة عمل وقوائم أدوات سهلة الوصول.", img: "" },
+    { text: "انتبه لخطوات استيراد الوسائط، فهي أساس تفاعل الطالب مع درسك.", img: "https://via.placeholder.com/200x120/ff6700/ffffff?text=Import+Assets" },
+    { text: "بعد الانتهاء من الفيديو، انتقل فوراً للنشاط التعليمي لترسيخ المعلومة.", img: "" }
+];
+
+let currentIndex = 0;
+let isSupportOpen = false;
+let supportInterval = null;
+
+const textElement = document.getElementById('activeText');
+const imgElement = document.getElementById('activeImg');
+
+// وظيفة الفتح والإغلاق
+function handleToggleSupport(show) {
+    const widget = document.getElementById('supportWidget');
+    const btn = document.getElementById('openSupportBtn');
+    
+    if (show) {
+        widget.style.display = 'block';
+        btn.style.display = 'none';
+        isSupportOpen = true;
+        
+        // تشغيل المحتوى فوراً
+        updateSupportDisplay();
+        
+        // ضبط العداد
+        if(supportInterval) clearInterval(supportInterval);
+        supportInterval = setInterval(updateSupportDisplay, 7000);
+    } else {
+        widget.style.display = 'none';
+        btn.style.display = 'flex';
+        isSupportOpen = false;
+        clearInterval(supportInterval);
+    }
+}
+
+// وظيفة تحديث المحتوى
+function updateSupportDisplay() {
+    if (!isSupportOpen) return;
+
+    const currentData = supportData[currentIndex];
+
+    // تأثير التلاشي
+    textElement.style.opacity = 0;
+    
+    setTimeout(() => {
+        textElement.innerText = currentData.text;
+        textElement.style.opacity = 1;
+
+        if (currentData.img !== "") {
+            imgElement.src = currentData.img;
+            imgElement.style.display = "block";
+        } else {
+            imgElement.style.display = "none";
+        }
+        
+        currentIndex = (currentIndex + 1) % supportData.length;
+    }, 400);
+}
+</script>
+</body>
+</html>
